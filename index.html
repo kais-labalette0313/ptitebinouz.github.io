@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4af23">
-  <title>Ptites Binouzes — Partage ta bière</title>
-  <meta name="description" content="Publie les photos de tes meilleures bières et découvre celles des autres.">
+  <title>Ptites Binouzes — Découvre & partage tes bières</title>
+  <meta name="description" content="Publie tes photos de bière, découvre de nouvelles bières et trouve où les acheter.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -13,69 +13,101 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Retour en haut">
+    <a class="brand" href="#" aria-label="Accueil Ptites Binouzes">
       <span class="brand-mark" aria-hidden="true">🍺</span>
       <span>PTITES BINOUZES</span>
     </a>
-    <button class="publish-button" id="openModal" type="button">
-      <span aria-hidden="true">＋</span> Publier
-    </button>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <button class="nav-button active" type="button" data-filter="all">Découvrir</button>
+      <button class="nav-button" type="button" data-filter="community">Communauté</button>
+    </nav>
+    <button class="publish-button" id="openModal" type="button"><span aria-hidden="true">＋</span> Publier</button>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">La communauté des amateurs</p>
-        <h1>MONTRE-NOUS<br><span>TA BIÈRE</span></h1>
-        <p class="hero-text">Ta plus belle mousse, ton verre préféré, ta découverte du soir… Fais tourner les binouzes !</p>
+        <p class="eyebrow">Inspirations & découvertes</p>
+        <h1>UNE BIÈRE.<br><span>UNE ENVIE.</span></h1>
+        <p class="hero-text">Photos de la communauté, nouvelles saveurs et idées pour trouver ta prochaine binouze.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="beer-glass">
-          <div class="glass-rim"></div>
-          <div class="foam"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="beer"></div>
-        </div>
+      <div class="hero-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Rechercher une bière, une ambiance…" aria-label="Rechercher">
       </div>
     </section>
 
     <section class="feed-section" id="feed">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Dernières publications</p>
-          <h2>LES BINOUZES DU MOMENT</h2>
+          <p class="eyebrow">À découvrir maintenant</p>
+          <h2>TON TABLEAU BINOUZE</h2>
         </div>
-        <button class="filter-button" id="shuffleButton" type="button" aria-label="Afficher les photos dans un autre ordre">↻ Mélanger</button>
+        <div class="category-pills" aria-label="Catégories">
+          <button class="category-pill active" type="button" data-category="all">Tout</button>
+          <button class="category-pill" type="button" data-category="blonde">Blondes</button>
+          <button class="category-pill" type="button" data-category="ambree">Ambrées</button>
+          <button class="category-pill" type="button" data-category="brune">Brunes</button>
+          <button class="category-pill" type="button" data-category="bar">Bars</button>
+        </div>
       </div>
 
-      <div class="gallery" id="gallery">
-        <article class="beer-card beer-card-featured">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b00?auto=format&fit=crop&w=900&q=85" alt="Verre de bière blonde avec une mousse dorée">
-          </div>
-          <div class="card-info">
-            <div><h3>Le verre du vendredi</h3><p>@alex • à l'instant</p></div>
-            <button class="like-button" type="button" aria-label="J'aime cette bière"><span>♡</span> <b>24</b></button>
-          </div>
+      <div class="masonry" id="gallery">
+        <article class="pin-card" data-category="blonde" data-kind="community" data-name="mojito de bière blonde session été">
+          <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b00?auto=format&fit=crop&w=900&q=85" alt="Verre de bière blonde dorée">
+          <div class="pin-overlay"><button class="save-button" type="button">♡ Sauvegarder</button></div>
+          <div class="pin-info"><h3>Session blonde du vendredi</h3><p>@alex • 24 envies</p></div>
         </article>
-        <article class="beer-card">
-          <div class="card-image amber">
-            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85" alt="Bière ambrée servie dans un bar">
-          </div>
-          <div class="card-info">
-            <div><h3>Ambrée du marché</h3><p>@lea • il y a 2 h</p></div>
-            <button class="like-button" type="button" aria-label="J'aime cette bière"><span>♡</span> <b>18</b></button>
-          </div>
+
+        <article class="pin-card pin-card-tall" data-category="ambree" data-kind="shop" data-name="chimay rouge trappiste ambrée belgique">
+          <img src="https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=900&q=85" alt="Bière ambrée brassée en Belgique">
+          <div class="pin-overlay"><a class="buy-button" href="https://www.amazon.fr/s?k=biere+chimay+rouge" target="_blank" rel="noopener">Voir les offres</a></div>
+          <div class="pin-info"><div><span class="tag">À acheter</span><h3>Chimay Rouge</h3><p>Belgique • Ambrée • 7 %</p></div></div>
         </article>
-        <article class="beer-card">
-          <div class="card-image dark">
-            <img src="https://images.unsplash.com/photo-1571767454098-246b8fd0e2b7?auto=format&fit=crop&w=900&q=85" alt="Pinte de bière servie dans un verre">
-          </div>
-          <div class="card-info">
-            <div><h3>Pour la fin de journée</h3><p>@thomas • hier</p></div>
-            <button class="like-button" type="button" aria-label="J'aime cette bière"><span>♡</span> <b>31</b></button>
-          </div>
+
+        <article class="pin-card pin-card-medium" data-category="bar" data-kind="community" data-name="soirée entre amis bar bière">
+          <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85" alt="Bières sur une table de bar">
+          <div class="pin-overlay"><button class="save-button" type="button">♡ Sauvegarder</button></div>
+          <div class="pin-info"><h3>Soirée terrasse</h3><p>@lea • 18 envies</p></div>
+        </article>
+
+        <article class="pin-card pin-card-medium" data-category="brune" data-kind="shop" data-name="guinness stout brune irlandaise">
+          <img src="https://images.unsplash.com/photo-1571767454098-246b8fd0e2b7?auto=format&fit=crop&w=900&q=85" alt="Pinte de bière brune">
+          <div class="pin-overlay"><a class="buy-button" href="https://www.amazon.fr/s?k=guinness" target="_blank" rel="noopener">Voir les offres</a></div>
+          <div class="pin-info"><div><span class="tag">À acheter</span><h3>Guinness Draught</h3><p>Irlande • Stout • 4,2 %</p></div></div>
+        </article>
+
+        <article class="pin-card pin-card-tall" data-category="blonde" data-kind="shop" data-name="hoegaarden blanche citron bière blonde">
+          <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=900&q=85" alt="Bière blonde fraîche dans un verre">
+          <div class="pin-overlay"><a class="buy-button" href="https://www.amazon.fr/s?k=hoegaarden+blanche" target="_blank" rel="noopener">Voir les offres</a></div>
+          <div class="pin-info"><div><span class="tag">À acheter</span><h3>Hoegaarden Blanche</h3><p>Belgique • Blanche • 4,9 %</p></div></div>
+        </article>
+
+        <article class="pin-card" data-category="bar" data-kind="community" data-name="bar bière pression ami ambiance">
+          <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=85" alt="Ambiance conviviale dans un bar à bière">
+          <div class="pin-overlay"><button class="save-button" type="button">♡ Sauvegarder</button></div>
+          <div class="pin-info"><h3>Chez nos amis les brasseurs</h3><p>@thomas • 31 envies</p></div>
+        </article>
+
+        <article class="pin-card pin-card-short" data-category="blonde" data-kind="shop" data-name="1664 blanche blanche fruitée bière">
+          <img src="https://images.unsplash.com/photo-1586993451228-09818021e309?auto=format&fit=crop&w=900&q=85" alt="Bière blonde bien fraîche">
+          <div class="pin-overlay"><a class="buy-button" href="https://www.amazon.fr/s?k=1664+blanche" target="_blank" rel="noopener">Voir les offres</a></div>
+          <div class="pin-info"><div><span class="tag">À acheter</span><h3>1664 Blanc</h3><p>Alsace • Blanche • 5 %</p></div></div>
+        </article>
+
+        <article class="pin-card pin-card-tall" data-category="ambree" data-kind="community" data-name="beer pub ambrée dégustation mousse">
+          <img src="https://images.unsplash.com/photo-1532634733-0b0a6d42c7fe?auto=format&fit=crop&w=900&q=85" alt="Verre de bière ambrée avec mousse">
+          <div class="pin-overlay"><button class="save-button" type="button">♡ Sauvegarder</button></div>
+          <div class="pin-info"><h3>Une mousse parfaite</h3><p>@noa • 42 envies</p></div>
+        </article>
+
+        <article class="pin-card pin-card-medium" data-category="brune" data-kind="shop" data-name="leffe brune abbaye bière belge">
+          <img src="https://images.unsplash.com/photo-1600788886242-5c96aabe3757?auto=format&fit=crop&w=900&q=85" alt="Bouteille et verre de bière brune">
+          <div class="pin-overlay"><a class="buy-button" href="https://www.amazon.fr/s?k=leffe+brune" target="_blank" rel="noopener">Voir les offres</a></div>
+          <div class="pin-info"><div><span class="tag">À acheter</span><h3>Leffe Brune</h3><p>Belgique • Brune • 6,5 %</p></div></div>
         </article>
       </div>
+      <p class="empty-state" id="emptyState">Aucune bière trouvée pour cette recherche.</p>
     </section>
   </main>
 
@@ -84,33 +116,16 @@
   <dialog class="publish-modal" id="publishModal">
     <form method="dialog" class="modal-card" id="publishForm">
       <div class="modal-header">
-        <div>
-          <p class="eyebrow">À ta santé !</p>
-          <h2>PARTAGER UNE BIÈRE</h2>
-        </div>
+        <div><p class="eyebrow">À ta santé !</p><h2>PARTAGER UNE BIÈRE</h2></div>
         <button class="close-button" id="closeModal" type="button" aria-label="Fermer">×</button>
       </div>
-
-      <label class="upload-zone" id="uploadZone" for="photoInput">
+      <label class="upload-zone" for="photoInput">
         <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" required>
-        <div class="upload-empty" id="uploadEmpty">
-          <span class="upload-icon">📷</span>
-          <strong>Ajoute ta photo</strong>
-          <small>JPG, PNG ou WEBP</small>
-        </div>
+        <div class="upload-empty" id="uploadEmpty"><span class="upload-icon">📷</span><strong>Ajoute ta photo</strong><small>JPG, PNG ou WEBP</small></div>
         <img id="preview" alt="Prévisualisation de ta bière">
       </label>
-
-      <label class="field">
-        <span>Petit titre</span>
-        <input id="titleInput" type="text" maxlength="40" placeholder="Ex. Ma blanche préférée" required>
-      </label>
-
-      <label class="field">
-        <span>Ton pseudo</span>
-        <input id="nameInput" type="text" maxlength="24" placeholder="Ex. Jules" required>
-      </label>
-
+      <label class="field"><span>Petit titre</span><input id="titleInput" type="text" maxlength="40" placeholder="Ex. Ma blanche préférée" required></label>
+      <label class="field"><span>Ton pseudo</span><input id="nameInput" type="text" maxlength="24" placeholder="Ex. Jules" required></label>
       <button class="submit-button" type="submit">Publier ma photo</button>
     </form>
   </dialog>
