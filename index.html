@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4af23">
+  <title>Ptites Binouzes — Partage ta bière</title>
+  <meta name="description" content="Publie les photos de tes meilleures bières et découvre celles des autres.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Retour en haut">
+      <span class="brand-mark" aria-hidden="true">🍺</span>
+      <span>PTITES BINOUZES</span>
+    </a>
+    <button class="publish-button" id="openModal" type="button">
+      <span aria-hidden="true">＋</span> Publier
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">La communauté des amateurs</p>
+        <h1>MONTRE-NOUS<br><span>TA BIÈRE</span></h1>
+        <p class="hero-text">Ta plus belle mousse, ton verre préféré, ta découverte du soir… Fais tourner les binouzes !</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="beer-glass">
+          <div class="glass-rim"></div>
+          <div class="foam"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="beer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feed-section" id="feed">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Dernières publications</p>
+          <h2>LES BINOUZES DU MOMENT</h2>
+        </div>
+        <button class="filter-button" id="shuffleButton" type="button" aria-label="Afficher les photos dans un autre ordre">↻ Mélanger</button>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <article class="beer-card beer-card-featured">
+          <div class="card-image"><span class="placeholder-art">🍻</span></div>
+          <div class="card-info">
+            <div><h3>Le verre du vendredi</h3><p>@alex • à l'instant</p></div>
+            <button class="like-button" type="button" aria-label="J'aime cette bière"><span>♡</span> <b>24</b></button>
+          </div>
+        </article>
+        <article class="beer-card">
+          <div class="card-image amber"><span class="placeholder-art">🍺</span></div>
+          <div class="card-info">
+            <div><h3>Ambrée du marché</h3><p>@lea • il y a 2 h</p></div>
+            <button class="like-button" type="button" aria-label="J'aime cette bière"><span>♡</span> <b>18</b></button>
+          </div>
+        </article>
+        <article class="beer-card">
+          <div class="card-image dark"><span class="placeholder-art">🍺</span></div>
+          <div class="card-info">
+            <div><h3>Pour la fin de journée</h3><p>@thomas • hier</p></div>
+            <button class="like-button" type="button" aria-label="J'aime cette bière"><span>♡</span> <b>31</b></button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <button class="floating-add" id="floatingAdd" type="button" aria-label="Publier une photo">＋</button>
+
+  <dialog class="publish-modal" id="publishModal">
+    <form method="dialog" class="modal-card" id="publishForm">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">À ta santé !</p>
+          <h2>PARTAGER UNE BIÈRE</h2>
+        </div>
+        <button class="close-button" id="closeModal" type="button" aria-label="Fermer">×</button>
+      </div>
+
+      <label class="upload-zone" id="uploadZone" for="photoInput">
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <div class="upload-empty" id="uploadEmpty">
+          <span class="upload-icon">📷</span>
+          <strong>Ajoute ta photo</strong>
+          <small>JPG, PNG ou WEBP</small>
+        </div>
+        <img id="preview" alt="Prévisualisation de ta bière">
+      </label>
+
+      <label class="field">
+        <span>Petit titre</span>
+        <input id="titleInput" type="text" maxlength="40" placeholder="Ex. Ma blanche préférée" required>
+      </label>
+
+      <label class="field">
+        <span>Ton pseudo</span>
+        <input id="nameInput" type="text" maxlength="24" placeholder="Ex. Jules" required>
+      </label>
+
+      <button class="submit-button" type="submit">Publier ma photo</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
